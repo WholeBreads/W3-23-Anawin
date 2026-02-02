@@ -5,28 +5,33 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { useState } from 'react'
 
 export default function Cal() {
+  const [input, setInput] = useState('')
+  const [speed, setSpeed] = useState<number | null>(null)
 
-    const router = useRouter()
-    const [length, setSide] = useState(0)
-    const [time, setArea] = useState(0)
-
-    function CalSquare() {
-        var result = length / time
-        setArea(result)
-    }
+  const calculateSpeed = () => {
+    const [distance, time] = input.trim().split(/\s+/).map(Number)
+    setSpeed(distance / time)
+  }
 
   return (
-    <View>
+    <View style={{ padding: 20 }}>
       <Text>คำนวณความเร็ว</Text>
-      <Text>ระยะทาง : , เวลา  :</Text>
       <TextInput
-        style={{borderWidth: 1}}
-        placeholder='กรอกค่าระยะทางและเวลา'
-        value={length.toString()}
-        onChangeText={(e) => setSide(Number(e))}
+        style={{ borderWidth: 1, marginVertical: 10, padding: 5 }}
+        placeholder="เช่น 100 2"
+        value={input}
+        onChangeText={setInput}
       />
-      <Button title='คำนวณ' onPress={() => router.navigate("/")}/>
-      <Button title='กลับหน้าหลัก' onPress={() => router.navigate("/")}/>
+      <Button title="คำนวณ" onPress={calculateSpeed} />
+      {speed !== null && (
+        <Text>ความเร็ว = {speed} km/h</Text>
+      )}
+
+      <Button
+        title="กลับไปหน้าแรก"
+        onPress={() => router.push('/')}
+        color="red"
+      />
     </View>
   )
 }
